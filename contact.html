@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Book a Free Trial Class &amp; Contact | Iqra Online</title>
+<meta name="description" content="Book a free online Quran trial class or send us a message. We reply to every request.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito+Sans:wght@400;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="favicon.svg"><meta name="theme-color" content="#154e63"><meta property="og:type" content="website"><meta property="og:site_name" content="Iqra Online"><meta property="og:title" content="Book a Free Trial Class &amp; Contact | Iqra Online"><meta property="og:description" content="Book a free online Quran trial class or send us a message. We reply to every request."><!-- add <meta property="og:image" content="images/og.jpg"> when the image is provided --><link rel="stylesheet" href="style.css">
+</head>
+<body data-page="contact">
+<header id="hdr"></header>
+<main>
+<section class="phead"><div class="wrap"><h1 data-i18n="contact_h">Contact us</h1><p data-i18n="contact_p">Book a free trial or ask us anything.</p></div></section>
+  <section><div class="wrap two">
+    <div class="card" id="trial">
+      <h2 data-i18n="trial_h">Book a free trial class</h2>
+      <form id="tf" novalidate>
+        <label><span data-i18n="name">Name</span><input name="name" autocomplete="name"></label>
+        <label><span data-i18n="email">Email</span><input name="email" type="email" autocomplete="email"></label>
+        <label><span data-i18n="phone">Phone</span><input name="phone" type="tel" autocomplete="tel"></label>
+        <label><span data-i18n="course">Course</span><select name="course" id="tcourse"></select></label>
+        <label><span data-i18n="time">Preferred time</span><input name="time" type="time"></label>
+        <small>Time zone: <span id="tzn"></span></small>
+        <div class="err" role="alert"></div>
+        <button class="btn" type="submit" data-i18n="submit">Request free trial</button>
+      </form>
+    </div>
+    <div class="card">
+      <h2 data-i18n="contact_h">Contact us</h2>
+      <form id="cf" novalidate>
+        <label><span data-i18n="name">Name</span><input name="name"></label>
+        <label><span data-i18n="email">Email</span><input name="email" type="email"></label>
+        <label><span data-i18n="msg">Message</span><textarea name="msg" rows="5"></textarea></label>
+        <div class="err" role="alert"></div>
+        <button class="btn alt" type="submit" data-i18n="send">Send message</button>
+      </form>
+      <p><small id="cinfo"></small></p>
+    </div>
+  </div></section>
+</main>
+<footer id="ftr"></footer>
+<script src="common.js"></script>
+</body></html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Live Class | Iqra Online</title><link rel="icon" type="image/svg+xml" href="favicon.svg"><meta name="theme-color" content="#154e63"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito+Sans:wght@400;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="app.css">
+<style>body{background:#0f2b26;color:#fff}.cl{display:grid;grid-template-columns:320px 1fr;gap:14px;padding:14px;min-height:100vh}.l{display:grid;grid-template-rows:auto auto 1fr auto;gap:10px}video{width:100%;background:#0b1f1b;border-radius:10px;aspect-ratio:4/3;object-fit:cover}#lv{max-width:110px;position:absolute;right:6px;bottom:6px;border:2px solid #fff}.ch{background:#0b1f1b;border-radius:10px;padding:12px;overflow:auto;font-size:14px;min-height:120px}.r{background:#e9f7f1;color:#12202b;border-radius:12px;padding:12px}.r button{margin-right:6px}canvas{width:100%;height:360px;background:#fff;border-radius:8px;touch-action:none}.g{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;direction:rtl}.g b{background:#fff;border-radius:8px;padding:8px;text-align:center;font:400 30px 'Amiri','Noto Naskh Arabic',serif}.msg{display:flex;gap:6px}.msg input{flex:1;padding:9px;border-radius:8px;border:0}#wait{position:fixed;inset:0;background:#0f2b26;display:grid;place-items:center;text-align:center;z-index:9}@media(max-width:800px){.cl{grid-template-columns:1fr}}</style></head><body>
+<div id="wait"><div><h2 id="wt">Loading…</h2><p id="ws" style="opacity:.8"></p><button class="btn" id="go" hidden></button> <a class="btn ghost" style="color:#fff" href="javascript:history.back()">Back</a></div></div>
+<div class="cl"><div class="l"><div style="position:relative"><video id="rv" autoplay playsinline></video><video id="lv" autoplay muted playsinline></video></div><div id="who" style="font-weight:700"></div><div class="ch" id="ch"></div><form class="msg" id="mf"><input id="mi" placeholder="Type your message"><button class="btn">Send</button></form></div>
+<div class="r"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><div id="tb"><button class="btn alt" data-t="q">Quran</button><button class="btn alt" data-t="w">White Board</button><button class="btn alt" data-t="n">Noorani Qaida</button></div><button class="btn" style="background:#b3261e;color:#fff" id="end">End Session</button></div><div id="pn" style="margin-top:12px"></div></div></div>
+<script>
+const $=s=>document.querySelector(s),Q=new URLSearchParams(location.search),id=Q.get("c"),R=Q.get("r")==="tutor"?"tutor":"student";
+const CL=()=>JSON.parse(localStorage.getItem("iq_cls")||"[]"),setC=f=>{const a=CL(),c=a.find(x=>x.id===id);if(c){f(c);localStorage.setItem("iq_cls",JSON.stringify(a))}return c};
+const ch=new BroadcastChannel("iqra-"+id),send=m=>ch.postMessage({...m,from:R});
+const SUR={"Al-Fatiha":"بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ ۝ ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ ۝ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ ۝ مَـٰلِكِ يَوْمِ ٱلدِّينِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ۝ ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ ۝ صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ","Al-Ikhlas":"قُلْ هُوَ ٱللَّهُ أَحَدٌ ۝ ٱللَّهُ ٱلصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ"};
+let pc,cx,cv,sur="Al-Fatiha";
+const chat=(w,t)=>{const d=document.createElement("div");d.textContent=w+": "+t;$("#ch").append(d)};
+function tab(t){const P=$("#pn");
+ if(t==="q"){P.innerHTML=`<select id="ss" ${R==="student"?"disabled":""}>${Object.keys(SUR).map(k=>`<option${k===sur?" selected":""}>${k}</option>`).join("")}</select><div class="q ar" style="margin-top:10px">${SUR[sur]}</div>`;$("#ss").onchange=e=>{sur=e.target.value;send({t:"sur",v:sur});tab("q")}}
+ if(t==="w"){P.innerHTML='<button class="btn alt" id="cw">Clear</button><canvas id="cv"></canvas>';cv=$("#cv");cx=cv.getContext("2d");cv.width=cv.offsetWidth;cv.height=360;cx.lineWidth=3;cx.lineCap="round";let d=0,l;
+  const p=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};
+  cv.onpointerdown=e=>{d=1;l=p(e)};cv.onpointermove=e=>{if(d){const n=p(e);ln(l,n);send({t:"ln",a:l,b:n});l=n}};cv.onpointerup=()=>d=0;
+  $("#cw").onclick=()=>{cx.clearRect(0,0,cv.width,cv.height);send({t:"clr"})}}
+ if(t==="n")P.innerHTML='<div class="g">'+"ا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي".split(" ").map(l=>`<b>${l}</b>`).join("")+"</div>"}
+const ln=(a,b)=>{if(!cx)return;cx.beginPath();cx.moveTo(a[0]*cv.width,a[1]*cv.height);cx.lineTo(b[0]*cv.width,b[1]*cv.height);cx.stroke()};
+$("#tb").onclick=e=>{const b=e.target.closest("[data-t]");if(b)tab(b.dataset.t)};
+$("#mf").onsubmit=e=>{e.preventDefault();const v=$("#mi").value.trim();if(v){chat("You",v);send({t:"chat",v});$("#mi").value=""}};
+$("#end").onclick=()=>{if(R==="tutor")setC(c=>c.st="done");send({t:"end"});finish()};
+const finish=()=>{document.querySelectorAll("video").forEach(v=>v.srcObject&&v.srcObject.getTracks().forEach(t=>t.stop()));history.length>1?history.back():location.href="index.html"};
+async function rtc(stream){
+ pc=new RTCPeerConnection({iceServers:[{urls:"stun:stun.l.google.com:19302"}]});
+ stream&&stream.getTracks().forEach(t=>pc.addTrack(t,stream));
+ pc.ontrack=e=>$("#rv").srcObject=e.streams[0];
+ pc.onicecandidate=e=>e.candidate&&send({t:"ice",v:e.candidate});
+ return pc}
+async function start(){
+ $("#wait").hidden=true;let st=null;
+ try{st=await navigator.mediaDevices.getUserMedia({video:true,audio:true});$("#lv").srcObject=st}catch(e){chat("System","Camera or microphone not available. Allow access to enable video.")}
+ const c=CL().find(x=>x.id===id);$("#who").textContent=R==="tutor"?"Student: "+c.sn:"Tutor: "+c.tn;tab("q");
+ await rtc(st);
+ ch.onmessage=async({data:m})=>{if(m.from===R)return;
+  if(m.t==="chat")chat(R==="tutor"?"Student":"Tutor",m.v);
+  if(m.t==="sur"){sur=m.v;tab("q")}if(m.t==="ln")ln(m.a,m.b);if(m.t==="clr"&&cx)cx.clearRect(0,0,cv.width,cv.height);
+  if(m.t==="end"){alert("The class has ended.");finish()}
+  if(m.t==="hi"&&R==="tutor"){const o=await pc.createOffer();await pc.setLocalDescription(o);send({t:"off",v:o})}
+  if(m.t==="off"){await pc.setRemoteDescription(m.v);const a=await pc.createAnswer();await pc.setLocalDescription(a);send({t:"ans",v:a})}
+  if(m.t==="ans")await pc.setRemoteDescription(m.v);
+  if(m.t==="ice")try{await pc.addIceCandidate(m.v)}catch(e){}};
+ send({t:"hi"})}
+const c=CL().find(x=>x.id===id);
+if(!c){$("#wt").textContent="Class not found";$("#ws").textContent="Open the class from your dashboard."}
+else if(R==="tutor"){$("#wt").textContent="Class with "+c.sn;$("#ws").textContent=c.w;$("#go").hidden=false;$("#go").textContent="Start class";$("#go").onclick=()=>{setC(x=>x.st="live");start()}}
+else{$("#wt").textContent="Class with "+c.tn;$("#ws").textContent=c.w;const j=()=>{const x=CL().find(y=>y.id===id);if(x&&x.st==="live"){$("#go").hidden=false;$("#go").textContent="Join class now";$("#ws").textContent="Your tutor has started the class."}else if(x&&x.st==="done")$("#wt").textContent="This class has ended"};j();setInterval(j,1500);$("#go").onclick=start}
+</script></body></html>

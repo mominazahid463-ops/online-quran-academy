@@ -1,0 +1,39 @@
+body.dash{background:var(--bg)}
+.top{position:sticky;top:0;z-index:15;background:var(--surface);border-bottom:1px solid var(--line)}
+.top .in{max-width:1240px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:6px;height:62px}
+.top nav{height:auto;gap:4px;flex:1;margin-left:18px;overflow-x:auto}
+.top nav a{padding:9px 16px;border-radius:8px;text-decoration:none;font-weight:700;font-size:15px;color:var(--muted);white-space:nowrap}
+.top nav a.on{background:var(--mid);color:#fff}
+.who{font-weight:700;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.who button{border:1px solid var(--line);background:none;color:var(--ink);border-radius:8px;padding:7px 14px;font:700 14px var(--font-body);cursor:pointer}
+.shell{max-width:1240px;margin:0 auto;padding:24px 20px 60px;display:grid;grid-template-columns:230px 1fr;gap:28px;align-items:start}
+.side{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:10px;position:sticky;top:82px}
+.side a{display:block;padding:11px 14px;border-radius:9px;text-decoration:none;font-weight:600;color:var(--ink)}
+.side a:hover,.side a.on{background:var(--tint);color:var(--brand)}
+.side h4{margin:14px 14px 6px;font-size:12px;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
+.side .h{font-size:14px;color:var(--muted);font-weight:400}
+.main h1{font-size:30px;margin:0 0 18px}
+.al{border-radius:10px;padding:12px 16px;margin-bottom:12px;font-size:15px;display:flex;justify-content:space-between;gap:12px}
+.al.warn{background:#fdecea;color:#8a1f17}.al.ok{background:#e1f4ea;color:#14573a}.al.info{background:var(--tint);color:var(--ink)}
+.al button{border:0;background:none;font-size:20px;cursor:pointer;color:inherit}
+.cols{display:grid;grid-template-columns:1fr 300px;gap:20px;align-items:start}
+.pn{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.pn h3{font-size:19px;margin-bottom:12px}
+.tb{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.tb button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:8px 16px;font:700 14px var(--font-body);cursor:pointer}
+.tb button.on{background:var(--mid);color:#fff;border-color:var(--mid)}
+.row{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.row .av{margin:0;width:54px;height:54px;font-size:20px;flex:none}
+.row .t{flex:1;font-size:14px;color:var(--muted)}.row .t b{display:block;color:var(--brand);font-size:17px}
+.row .btn{padding:9px 18px;font-size:14px}
+.emp{text-align:center;color:var(--muted);padding:26px 10px}
+.f{display:grid;gap:12px;max-width:520px}.f label{display:grid;gap:5px;font-weight:700;font-size:14px}
+.f input,.f select,.f textarea{padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:400 15px var(--font-body)}
+.f h3{margin-top:14px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 22px;border-radius:999px;z-index:50;font-weight:600}
+dialog.m{width:min(460px,calc(100% - 28px));border:1px solid var(--line);border-radius:18px;padding:24px;background:var(--surface);color:var(--ink)}
+dialog.m::backdrop{background:rgba(3,12,18,.7)}
+dialog.m h3{text-align:center;font-size:24px;margin-bottom:14px}
+.ar{font:400 30px/2.1 'Amiri','Noto Naskh Arabic',serif;direction:rtl;text-align:center}
+.q{background:#eaf7ee;border:3px double #5da57a;border-radius:10px;padding:18px}
+@media(max-width:860px){.shell{grid-template-columns:1fr}.side{position:static;display:flex;overflow-x:auto}.side h4{display:none}.cols{grid-template-columns:1fr}.who span{display:none}}
